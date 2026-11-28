@@ -1,0 +1,79 @@
+<style>
+  .site-footer {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    font-family: inherit;
+    color: var(--muted);
+    animation: footerFadeIn 0.7s ease-out 0.2s both;
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .site-footer__brand {
+    margin: 0;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .site-footer__links {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .site-footer__links a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .site-footer__links a:hover {
+    color: var(--primary);
+  }
+
+  .site-footer__copy {
+    margin: 0;
+    width: 100%;
+    font-size: 12px;
+  }
+
+  @keyframes footerFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .site-footer__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__brand">FactrueBlog · AI 原生博客</p>
+    <nav class="site-footer__links" aria-label="页尾导航">
+      <a href="/">首页</a>
+      <a href="https://github.com/FactrueSolin/SolinBlog" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="site-footer__copy">© 2026 FactrueBlog</p>
+  </div>
+</footer>

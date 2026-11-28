@@ -9,6 +9,9 @@ default:
 check:
     @bash -lc 'bash just/check.sh'
 
+screenshots:
+    @bash -lc 'bash just/screenshots.sh'
+
 test-image-api:
     @bash -lc 'bash tests/image_api_all.sh'
 

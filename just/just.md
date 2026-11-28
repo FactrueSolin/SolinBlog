@@ -17,6 +17,12 @@ just check
 执行 `cargo check`。按项目约定，自动化验证只保证通过 `cargo check`。
 
 ```bash
+just screenshots
+```
+
+用本机无头 Chrome/Edge 自动生成 `front/header.html` 与 `front/footer.html` 的明亮/暗黑主题样式截图，输出到 `assets/screenshots/`（共 4 张 PNG）。无需安装额外依赖；可用 `SOLINBLOG_BROWSER` 环境变量指定浏览器可执行文件。模板改动后重跑即可刷新截图。
+
+```bash
 just test-image-api
 ```
 

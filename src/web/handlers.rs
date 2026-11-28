@@ -48,6 +48,7 @@ pub struct HomePageCache {
 struct HomePageCacheKey {
     index_json: Option<FileCacheKey>,
     header_html: Option<FileCacheKey>,
+    footer_html: Option<FileCacheKey>,
     index_html: Option<FileCacheKey>,
 }
 
@@ -110,6 +111,7 @@ fn home_page_cache_key(store: &PageStore) -> anyhow::Result<HomePageCacheKey> {
     Ok(HomePageCacheKey {
         index_json: file_cache_key(&store.base_dir.join("index.json"))?,
         header_html: file_cache_key(FsPath::new("front/header.html"))?,
+        footer_html: file_cache_key(FsPath::new("front/footer.html"))?,
         index_html: file_cache_key(FsPath::new("front/index.html"))?,
     })
 }

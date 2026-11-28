@@ -91,12 +91,13 @@ root = pathlib.Path(sys.argv[1])
 (root / "data" / "new-page").mkdir(parents=True, exist_ok=True)
 
 (root / "front" / "header.html").write_text("<header>SolinBlog Test</header>", encoding="utf-8")
+(root / "front" / "footer.html").write_text("<footer>SolinBlog Test Footer</footer>", encoding="utf-8")
 (root / "front" / "index.html").write_text(
-    "<!doctype html><html><head><title>{{site_title}}</title></head><body>{{site_header}}<p>{{site_subtitle}}</p><main>{{page_list}}</main>{{beian_number}}</body></html>",
+    "<!doctype html><html><head><title>{{site_title}}</title></head><body>{{site_header}}<p>{{site_subtitle}}</p><main>{{page_list}}</main>{{site_footer}}{{beian_number}}</body></html>",
     encoding="utf-8",
 )
 (root / "front" / "404.html").write_text(
-    "<!doctype html><html><head><title>404</title></head><body>{{site_header}}<main>not found</main></body></html>",
+    "<!doctype html><html><head><title>404</title></head><body>{{site_header}}<main>not found</main>{{site_footer}}</body></html>",
     encoding="utf-8",
 )
 (root / "public" / "cache-ok.txt").write_text("public asset ok", encoding="utf-8")

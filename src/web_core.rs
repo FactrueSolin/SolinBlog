@@ -26,6 +26,8 @@ pub fn parse_page_id_from_slug(slug: &str) -> Option<String> {
 pub fn render_index_html(store: &PageStore) -> Result<String> {
     let header_html =
         std::fs::read_to_string("front/header.html").context("read front/header.html template")?;
+    let footer_html =
+        std::fs::read_to_string("front/footer.html").context("read front/footer.html template")?;
     let template =
         std::fs::read_to_string("front/index.html").context("read front/index.html template")?;
     let mut pages = store.list_page_entries().context("list page entries")?;
@@ -103,8 +105,9 @@ pub fn render_index_html(store: &PageStore) -> Result<String> {
         &template,
         &[
             ("site_header", &header_html),
+            ("site_footer", &footer_html),
             ("page_list", &rows),
-            ("site_title", "SolinBlog"),
+            ("site_title", "FactrueBlog"),
             ("site_subtitle", &site_subtitle),
             ("beian_number", &beian_html),
         ],
@@ -116,9 +119,14 @@ pub fn render_index_html(store: &PageStore) -> Result<String> {
 pub fn render_404_html() -> Result<String> {
     let header_html =
         std::fs::read_to_string("front/header.html").context("read front/header.html template")?;
+    let footer_html =
+        std::fs::read_to_string("front/footer.html").context("read front/footer.html template")?;
     let template =
         std::fs::read_to_string("front/404.html").context("read front/404.html template")?;
-    let rendered = replace_template(&template, &[("site_header", &header_html)])?;
+    let rendered = replace_template(
+        &template,
+        &[("site_header", &header_html), ("site_footer", &footer_html)],
+    )?;
     Ok(inject_umami_script(&rendered))
 }
 
@@ -161,12 +169,15 @@ pub fn render_markdown_page(markdown: &str) -> Result<String> {
     let markdown_html = markdown_to_html(markdown);
     let header_html =
         std::fs::read_to_string("front/header.html").context("read front/header.html template")?;
+    let footer_html =
+        std::fs::read_to_string("front/footer.html").context("read front/footer.html template")?;
     let template = std::fs::read_to_string("front/markdown.html")
         .context("read front/markdown.html template")?;
     let rendered = replace_template(
         &template,
         &[
             ("site_header", &header_html),
+            ("site_footer", &footer_html),
             ("markdown_html", &markdown_html),
         ],
     )?;

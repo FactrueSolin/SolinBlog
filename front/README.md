@@ -19,9 +19,10 @@
 | 占位符 | 出现位置（默认模板） | 作用 | 备注 |
 |---|---|---|---|
 | `{{page_list}}` | [`front/index.html`](front/index.html:119) | 首页“最新页面列表”的主体内容（由服务端生成多条 `<article class="card">...` 拼接而成） | 通常建议放在一个块级容器中，便于布局/滚动/网格样式。 |
-| `{{site_title}}` | [`front/index.html`](front/index.html:6) 与 [`front/index.html`](front/index.html:115) | 站点标题（目前服务端固定为 `SolinBlog`） | 可以出现多次；替换会对模板中所有匹配内容生效。 |
+| `{{site_title}}` | [`front/index.html`](front/index.html:6) 与 [`front/index.html`](front/index.html:115) | 站点标题（目前服务端固定为 `FactrueSolin`） | 可以出现多次；替换会对模板中所有匹配内容生效。 |
 | `{{site_subtitle}}` | [`front/index.html`](front/index.html:116) | 站点副标题（目前服务端固定为 `AI 原生博客 · 最新页面列表`） | 用于首页头部说明文字。 |
 | `{{beian_number}}` | [`front/index.html`](front/index.html:121) | 备案信息区域（若未配置则为空字符串；若配置则输出 `<footer class="beian">...</footer>`） | 这是一个“可为空”的占位符，但占位符本身仍必须存在。 |
+| `{{site_footer}}` | [`front/index.html`](front/index.html) 正文底部（`{{beian_number}}` 之前） | 可复用站点页尾，服务端读取 [`front/footer.html`](front/footer.html) 后注入 | 与 `{{site_header}}` 同一模式；首页、Markdown 页、404 页模板都必须保留该占位符。 |
 
 ### 2.1 占位符的硬性规则
 
@@ -91,7 +92,7 @@
 
 ## 5. 快速自检清单（改完必看）
 
-- [ ] 模板中仍然存在 `{{page_list}}`、`{{site_title}}`、`{{site_subtitle}}`、`{{beian_number}}`
+- [ ] 模板中仍然存在 `{{page_list}}`、`{{site_title}}`、`{{site_subtitle}}`、`{{beian_number}}`、`{{site_footer}}`
 - [ ] 占位符名称未改动、未增加空格、未变更为其他括号形式
 - [ ] `{{page_list}}` 仍位于一个适合插入“多条 `<article>`”的块级位置
 
